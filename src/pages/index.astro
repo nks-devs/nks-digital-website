@@ -75,7 +75,7 @@ const featuredProjects = projects.filter((project) => project.status === 'Delive
   <!-- Industries -->
   <section class="py-16 sm:py-24" aria-labelledby="industries-heading">
     <div class="mx-auto max-w-page px-5 lg:px-8">
-      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-end lg:gap-14">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start lg:gap-14">
         <div>
           <SectionHeading
             id="industries-heading"
@@ -88,7 +88,7 @@ const featuredProjects = projects.filter((project) => project.status === 'Delive
           </div>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex max-w-xl flex-col gap-4">
           {industries.map((industry) => <IndustryCard industry={industry} compact />)}
         </div>
       </div>

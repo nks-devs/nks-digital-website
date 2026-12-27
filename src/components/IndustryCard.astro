@@ -16,8 +16,9 @@ const { industry, href = `/industries#${industry.slug}`, compact = false } = Ast
 <a
   href={href}
   class:list={[
-    'group relative isolate flex overflow-hidden rounded-lg bg-navy-900 text-white',
-    compact ? 'aspect-[4/5] sm:aspect-[3/4]' : 'min-h-72',
+    'group relative isolate flex overflow-hidden bg-navy-900 text-white',
+    compact ? 'rounded-full' : 'rounded-lg',
+    compact ? '' : 'min-h-72',
   ]}
 >
   <!-- Stand-in for a photograph: a tinted field with geometric lines. Replace with a sector photo when supplied. -->
@@ -25,15 +26,17 @@ const { industry, href = `/industries#${industry.slug}`, compact = false } = Ast
   <div class="absolute inset-0 -z-10 bg-[repeating-linear-gradient(-45deg,rgba(255,255,255,0.05)_0_2px,transparent_2px_14px)]" aria-hidden="true"></div>
   <div class="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent" aria-hidden="true"></div>
 
-  <div class="mt-auto w-full p-5 sm:p-6">
-    <span class="mb-4 inline-flex size-10 items-center justify-center rounded-md bg-white/10 text-orange-500">
+  <div class:list={['w-full', compact ? 'flex items-center gap-4 px-6 py-4 sm:px-8' : 'mt-auto p-5 sm:p-6']}>
+    <span class:list={['inline-flex size-10 shrink-0 items-center justify-center bg-white/10 text-orange-500', compact ? 'rounded-full' : 'rounded-md', !compact && 'mb-4']}>
       <Icon name={industry.icon} size={20} />
     </span>
-    <h3 class="text-lg font-bold leading-snug sm:text-xl">{industry.title}</h3>
-    {compact ? null : <p class="mt-2 text-sm leading-relaxed text-blue-100">{industry.summary}</p>}
-    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500">
-      Explore
-      <Icon name="arrow-right" size={14} class="transition-transform duration-300 group-hover:translate-x-1" />
-    </span>
+    <div class="min-w-0">
+      <h3 class="text-lg font-bold leading-snug sm:text-xl">{industry.title}</h3>
+      {compact ? null : <p class="mt-2 text-sm leading-relaxed text-blue-100">{industry.summary}</p>}
+      <span class:list={['inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500', compact ? 'mt-1' : 'mt-4']}>
+        Explore
+        <Icon name="arrow-right" size={14} class="transition-transform duration-300 group-hover:translate-x-1" />
+      </span>
+    </div>
   </div>
 </a>
