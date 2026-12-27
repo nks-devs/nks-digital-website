@@ -37,7 +37,7 @@ public/images/  Logo and other static images
 
 ## Open items before launch
 
-- Replace the placeholder hero illustration (`src/components/HeroVisual.astro`) with licensed Kuala Lumpur skyline photography.
+- Confirm the licence for the hero image (`public/images/software-hero.jpg`) and consider a Kuala Lumpur skyline photograph in its place.
 - Replace the placeholder industry tiles (`src/components/IndustryCard.astro`) and the Pasaraya Desa Segar project image (`image` in `src/data/projects.ts`) with optimised photography or screenshots.
 - Confirm the production domain in `src/config/site.ts`, and add a default Open Graph image sized 1200×630.
 - Add a favicon.

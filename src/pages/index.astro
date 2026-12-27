@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
-import HeroVisual from '@/components/HeroVisual.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import CapabilityCard from '@/components/CapabilityCard.astro';
 import ApproachSteps from '@/components/ApproachSteps.astro';
@@ -21,7 +20,16 @@ const featuredProjects = projects.filter((project) => project.status === 'Delive
   description="NKS Digital is a technology consultancy and software engineering partner in Malaysia, turning business challenges into technology solutions."
 >
   <Hero>
-    <HeroVisual slot="visual" />
+    <img
+      slot="visual"
+      src="/images/software-hero.jpg"
+      width="1400"
+      height="788"
+      alt="Laptop and mobile screens showing software code and analytics dashboards"
+      class="feather-edges h-full w-full object-cover"
+      fetchpriority="high"
+      decoding="async"
+    />
   </Hero>
 
   <!-- What we do -->
