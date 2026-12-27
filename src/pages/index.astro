@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import HeroVisual from '@/components/HeroVisual.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import CapabilityCard from '@/components/CapabilityCard.astro';
+import ApproachSteps from '@/components/ApproachSteps.astro';
+import IndustryCard from '@/components/IndustryCard.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Button from '@/components/Button.astro';
+import { homeCapabilities } from '@/data/home';
+import { industries } from '@/data/industries';
+import { projects } from '@/data/projects';
+
+const featuredProjects = projects.filter((project) => project.status === 'Delivered').slice(0, 1);
+---
+
+<BaseLayout
+  title="NKS Digital"
+  description="NKS Digital is a technology consultancy and software engineering partner in Malaysia, turning business challenges into technology solutions."
+>
+  <Hero>
+    <HeroVisual slot="visual" />
+  </Hero>
+
+  <!-- What we do -->
+  <section class="relative isolate overflow-hidden py-16 sm:py-24" aria-labelledby="what-we-do-heading">
+    <div class="absolute top-0 right-0 -z-10 hidden h-full w-[42%] md:block" aria-hidden="true">
+      <div class="absolute top-[10%] right-[28%] h-[55%] w-[16%] bg-blue-100 [clip-path:polygon(40%_0,100%_0,60%_100%,0_100%)]"></div>
+      <div class="absolute top-[10%] right-0 h-[55%] w-[22%] bg-orange-500 [clip-path:polygon(40%_0,100%_0,60%_100%,0_100%)]"></div>
+    </div>
+
+    <div class="mx-auto max-w-page px-5 lg:px-8">
+      <SectionHeading
+        id="what-we-do-heading"
+        eyebrow="What we do"
+        title="Technology built around your business."
+        description="From strategic guidance to technical implementation, we bring together the capabilities to make technology work for your organisation."
+      />
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {homeCapabilities.map((capability) => <CapabilityCard {...capability} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Our approach -->
+  <section class="bg-canvas py-16 sm:py-24" aria-labelledby="approach-heading">
+    <div class="mx-auto grid max-w-page gap-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-14 lg:px-8">
+      <div class="lg:border-r lg:border-line lg:pr-14">
+        <SectionHeading
+          id="approach-heading"
+          eyebrow="Our approach"
+          title="From business challenges to practical solutions."
+          description="We follow a proven approach to ensure the right solution is delivered with confidence."
+        />
+        <div class="mt-8">
+          <Button href="/about#approach" variant="navy" icon="arrow-right">Learn More</Button>
+        </div>
+      </div>
+
+      <ApproachSteps />
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="py-16 sm:py-24" aria-labelledby="industries-heading">
+    <div class="mx-auto max-w-page px-5 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-end lg:gap-14">
+        <div>
+          <SectionHeading
+            id="industries-heading"
+            eyebrow="Industries"
+            title="Solutions for diverse industries."
+            description="From retail to education, agriculture to enterprise, we help organisations across industries embrace digital transformation."
+          />
+          <div class="mt-8">
+            <Button href="/industries" variant="outline-navy" icon="arrow-right">Explore Industries</Button>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {industries.map((industry) => <IndustryCard industry={industry} compact />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our work -->
+  <section class="bg-navy-900 py-16 text-white sm:py-24" aria-labelledby="work-heading">
+    <div class="mx-auto grid max-w-page gap-10 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-center lg:gap-14 lg:px-8">
+      <div>
+        <p class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-orange-500 uppercase">
+          <span class="h-[3px] w-8 rounded-full bg-orange-500" aria-hidden="true"></span>
+          Our work
+        </p>
+        <h2 id="work-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">Technology in practice.</h2>
+        <p class="mt-5 max-w-md text-base leading-relaxed text-blue-100">
+          Explore a selection of our delivered projects and see how we turn ideas into working solutions.
+        </p>
+        <div class="mt-8">
+          <Button href="/our-work" variant="primary" icon="arrow-right">View Our Work</Button>
+        </div>
+      </div>
+
+      <div>
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Ready to move your business forward?"
+    description="Let's explore how technology can help you achieve more."
+    href="/contact"
+  >
+    Start a Conversation
+  </CtaBanner>
+</BaseLayout>

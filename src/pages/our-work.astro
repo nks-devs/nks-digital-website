@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import { projects } from '@/data/projects';
+---
+
+<BaseLayout
+  title="Our Work"
+  description="Selected work from NKS Digital, including the delivered corporate website for Pasaraya Desa Segar."
+>
+  <PageHero
+    eyebrow="Our Work"
+    title="Technology in practice."
+    description="A look at projects we have delivered, and how we turn ideas into working solutions for the businesses we serve."
+  />
+
+  <section class="py-16 sm:py-24" aria-labelledby="projects-heading">
+    <div class="mx-auto max-w-page px-5 lg:px-8">
+      <h2 id="projects-heading" class="sr-only">Projects</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Have a project in mind?"
+    description="Share your goals and we will help you shape the right approach."
+    href="/contact"
+  >
+    Start a Conversation
+  </CtaBanner>
+</BaseLayout>

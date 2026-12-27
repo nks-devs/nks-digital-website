@@ -1,0 +1,38 @@
+---
+import Icon from '@/components/Icon.astro';
+---
+
+<section class="relative isolate overflow-hidden bg-navy-950 text-white">
+  <div class="absolute inset-0 -z-20 bg-[linear-gradient(to_right,rgba(127,176,236,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(127,176,236,0.08)_1px,transparent_1px)] bg-[size:56px_56px]" aria-hidden="true"></div>
+  <div class="absolute right-0 top-0 -z-10 h-full w-[55%] bg-navy-900 [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]" aria-hidden="true"></div>
+  <div class="absolute -right-8 bottom-10 -z-10 h-64 w-20 origin-bottom-right rotate-[16deg] bg-orange-500 opacity-95" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-page px-5 py-16 sm:py-20 lg:px-8 lg:py-28">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <div>
+        <p class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-orange-500 uppercase">
+          <span class="h-[3px] w-8 rounded-full bg-orange-500" aria-hidden="true"></span>
+          Technology &amp; Business Solutions
+        </p>
+        <h1 class="text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl lg:text-[3.5rem]">
+          Turning business challenges into <span class="text-orange-500">technology solutions.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-blue-100 sm:text-lg">
+          We help organisations navigate technology, streamline operations and build digital solutions that create
+          meaningful business value.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/services" class="btn btn-primary">
+            Explore Our Services
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="relative hidden lg:block">
+        <slot name="visual" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+// Placeholder hero visual: an abstract skyline and network graphic drawn in brand colours.
+// Replace with licensed Kuala Lumpur skyline photography when it is supplied (see README).
+const buildings = Array.from({ length: 16 }, (_, i) => {
+  const width = 26 + ((i * 17) % 22);
+  const height = 70 + ((i * 41) % 130);
+  return { x: 10 + i * 34, width, y: 400 - height, height };
+});
+
+const windows = buildings.flatMap((b, i) =>
+  Array.from({ length: Math.floor(b.height / 22) }, (_, row) =>
+    Array.from({ length: 2 }, (_, col) => ({
+      x: b.x + 6 + col * 10,
+      y: b.y + 10 + row * 18,
+      lit: (i + row + col) % 4 === 0,
+    })),
+  ).flat(),
+);
+
+const nodes = [
+  { x: 96, y: 118 },
+  { x: 214, y: 72 },
+  { x: 332, y: 138 },
+  { x: 462, y: 54 },
+  { x: 540, y: 120 },
+  { x: 150, y: 220 },
+  { x: 390, y: 230 },
+];
+---
+
+<svg viewBox="0 0 600 480" class="h-auto w-full" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1261c5" stop-opacity="0" />
+      <stop offset="1" stop-color="#1261c5" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="400" width="600" height="80" fill="url(#hero-fade)" />
+
+  <!-- Skyline -->
+  <g fill="#0c246c" stroke="#2b78d6" stroke-opacity="0.35" stroke-width="1">
+    {buildings.map((b) => <rect x={b.x} y={b.y} width={b.width} height={b.height} />)}
+  </g>
+  <g>
+    {windows.map((w) => (
+      <rect x={w.x} y={w.y} width="3" height="6" fill={w.lit ? '#ffb347' : '#7fb0ec'} opacity={w.lit ? 0.85 : 0.35} />
+    ))}
+  </g>
+
+  <!-- Twin towers -->
+  <g fill="#15387f" stroke="#7fb0ec" stroke-opacity="0.5" stroke-width="1">
+    <rect x="226" y="140" width="30" height="262" />
+    <rect x="290" y="140" width="30" height="262" />
+    <polygon points="226,140 241,96 256,140" />
+    <polygon points="290,140 305,96 320,140" />
+  </g>
+  <g fill="#ffffff" opacity="0.8">
+    <rect x="236" y="106" width="2" height="34" />
+    <rect x="300" y="106" width="2" height="34" />
+  </g>
+
+  <!-- Connectivity arcs -->
+  <g fill="none" stroke="#7fb0ec" stroke-width="1.25" stroke-linecap="round" opacity="0.8">
+    <path d="M40 330 Q 170 40 340 150 T 580 60" />
+    <path d="M70 400 Q 250 210 470 260 T 590 170" />
+    <path d="M120 60 Q 300 -10 420 120" stroke-opacity="0.5" />
+  </g>
+  <g>
+    {nodes.map((n) => (
+      <>
+        <circle cx={n.x} cy={n.y} r="10" fill="#2b78d6" opacity="0.25" />
+        <circle cx={n.x} cy={n.y} r="3.5" fill="#ffffff" />
+      </>
+    ))}
+  </g>
+  <circle cx="340" cy="150" r="5" fill="#ff8a00" />
+</svg>

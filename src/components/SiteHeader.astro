@@ -1,0 +1,124 @@
+---
+import Logo from '@/components/Logo.astro';
+import Button from '@/components/Button.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/config/site';
+
+const { pathname } = Astro.url;
+
+const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+---
+
+<header
+  data-site-header
+  class="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85"
+>
+  <div class="mx-auto flex h-20 max-w-page items-center justify-between gap-4 px-5 lg:px-8">
+    <Logo />
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          site.nav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'relative block px-3.5 py-2 text-sm font-medium text-navy-900 transition-colors duration-200 hover:text-blue-600',
+                    "after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-blue-600 after:transition-transform after:duration-300 after:ease-standard after:content-['']",
+                    active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <Button href={site.cta.href} variant="primary" class="px-4 py-2.5 text-[0.8125rem] sm:px-5 sm:py-3 sm:text-sm">
+        {site.cta.label}
+        <Icon name="arrow-right" size={16} />
+      </Button>
+
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-md text-navy-900 transition-colors hover:bg-blue-50 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-menu-toggle
+      >
+        <span data-icon-open><Icon name="menu" size={24} /></span>
+        <span data-icon-close class="hidden"><Icon name="x" size={24} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-surface lg:hidden" data-mobile-menu>
+    <nav aria-label="Mobile" class="mx-auto max-w-page px-5 py-4">
+      <ul class="flex flex-col">
+        {
+          site.nav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li class="border-b border-line last:border-b-0">
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'flex items-center justify-between py-4 text-base font-medium text-navy-900',
+                    active && 'text-blue-600',
+                  ]}
+                >
+                  {item.label}
+                  {active && <span class="size-2 rounded-full bg-orange-500" aria-hidden="true" />}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = header?.querySelector<HTMLElement>('[data-mobile-menu]');
+  const openIcon = toggle?.querySelector<HTMLElement>('[data-icon-open]');
+  const closeIcon = toggle?.querySelector<HTMLElement>('[data-icon-close]');
+
+  if (header && toggle && panel && openIcon && closeIcon) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.classList.toggle('hidden', !open);
+      openIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+    // Reset the mobile panel when the viewport reaches the desktop breakpoint.
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

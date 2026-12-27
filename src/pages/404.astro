@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you are looking for could not be found." noindex>
+  <section class="mx-auto flex max-w-page flex-col items-start gap-6 px-5 py-24 sm:py-32 lg:px-8">
+    <p class="section-eyebrow">Error 404</p>
+    <h1 class="heading-xl max-w-2xl">This page could not be found.</h1>
+    <p class="lead max-w-xl">The link may be out of date, or the page may have moved. Return to the homepage or get in touch.</p>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <Button href="/" variant="navy" icon="arrow-right">Back to Home</Button>
+      <Button href="/contact" variant="outline-navy">Contact Us</Button>
+    </div>
+  </section>
+</BaseLayout>

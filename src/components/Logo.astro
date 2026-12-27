@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<a href="/" class:list={['inline-flex shrink-0 rounded-sm', className]} {...rest}>
+  <img
+    src="/images/nks-logo.png"
+    width="2172"
+    height="724"
+    alt="NKS Digital"
+    class="h-12 w-auto sm:h-14"
+    decoding="async"
+  />
+</a>

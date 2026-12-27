@@ -1,0 +1,106 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ApproachSteps from '@/components/ApproachSteps.astro';
+import CtaBanner from '@/components/CtaBanner.astro';
+import Icon from '@/components/Icon.astro';
+import type { IconName } from '@/types/content';
+
+const pillars: { title: string; description: string; icon: IconName }[] = [
+  {
+    title: 'Business-focused technology',
+    description: 'We begin with the outcome you need, then choose the technology that delivers it. Tools serve the business, not the other way round.',
+    icon: 'target',
+  },
+  {
+    title: 'Practical engineering',
+    description: 'We build software that is clear to maintain, tested before release and designed for the people who will use it every day.',
+    icon: 'cog',
+  },
+  {
+    title: 'Scalable solutions',
+    description: 'We design systems that can grow with your volumes, teams and markets, without costly rebuilds along the way.',
+    icon: 'trending-up',
+  },
+  {
+    title: 'Long-term partnerships',
+    description: 'We stay involved after launch, supporting improvement and change so that technology keeps pace with the business.',
+    icon: 'users',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="NKS Digital is a technology consultancy and engineering partner in Malaysia, focused on business-driven technology, practical engineering and long-term partnerships."
+>
+  <PageHero
+    eyebrow="About NKS Digital"
+    title="A technology partner built around your business."
+    description="NKS Digital is a technology consultancy and software engineering company in Malaysia. We help organisations connect strategy with the systems that make it real."
+  />
+
+  <section class="py-16 sm:py-24" aria-labelledby="who-we-are-heading">
+    <div class="mx-auto grid max-w-page gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <SectionHeading id="who-we-are-heading" eyebrow="Who we are" title="Technology that serves the way you work." />
+      <div class="space-y-5 text-base leading-relaxed text-muted">
+        <p>
+          We help SMEs, mid-sized businesses, enterprises and institutions navigate technology decisions. That means
+          understanding your priorities first, then designing and building solutions that are reliable, secure and
+          easy to live with.
+        </p>
+        <p>
+          Our work spans strategy and consulting, software and digital engineering, and data and cloud. Whether you
+          need a clear roadmap, a custom system or a connected data foundation, we bring the same practical focus to
+          each engagement.
+        </p>
+        <p class="font-semibold text-navy-900">Technology. Strategy. Possibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-canvas py-16 sm:py-24" aria-labelledby="principles-heading">
+    <div class="mx-auto max-w-page px-5 lg:px-8">
+      <SectionHeading id="principles-heading" eyebrow="How we work" title="What you can expect from NKS Digital." />
+
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2">
+        {
+          pillars.map((pillar) => (
+            <li class="card flex gap-5 p-7 sm:p-8">
+              <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-md bg-navy-900 text-white">
+                <Icon name={pillar.icon} size={22} />
+              </span>
+              <div>
+                <h3 class="text-lg font-bold text-navy-900">{pillar.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">{pillar.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="approach" class="scroll-mt-24 py-16 sm:py-24" aria-labelledby="approach-heading">
+    <div class="mx-auto max-w-page px-5 lg:px-8">
+      <SectionHeading
+        id="approach-heading"
+        eyebrow="Our approach"
+        title="From business challenges to practical solutions."
+        description="Every engagement follows four stages, adapted to the scope and the people involved."
+      />
+      <div class="mt-12">
+        <ApproachSteps />
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Let's start with your challenge."
+    description="Share where you are today and where you want to be. We will take it from there."
+    href="/contact"
+  >
+    Get in Touch
+  </CtaBanner>
+</BaseLayout>

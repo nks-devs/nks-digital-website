@@ -1,0 +1,127 @@
+---
+import { servicePillars } from '@/data/services';
+
+// Endpoint is configured through PUBLIC_CONTACT_FORM_ENDPOINT (see .env.example).
+// When unset, the form is shown but cannot submit, so no enquiry is ever lost silently.
+const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
+const isConfigured = endpoint.length > 0;
+
+const fieldClass =
+  'mt-2 block w-full rounded-md border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-[border-color,box-shadow] duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 focus:outline-none disabled:bg-canvas disabled:text-muted';
+const labelClass = 'block text-sm font-semibold text-navy-900';
+---
+
+<form
+  class="space-y-6"
+  method="post"
+  action={isConfigured ? endpoint : undefined}
+  data-contact-form
+  data-endpoint={endpoint}
+  novalidate
+>
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="name" class={labelClass}>Name <span class="text-orange-600" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" required autocomplete="name" class={fieldClass} disabled={!isConfigured} />
+    </div>
+    <div>
+      <label for="company" class={labelClass}>Company</label>
+      <input id="company" name="company" type="text" autocomplete="organization" class={fieldClass} disabled={!isConfigured} />
+    </div>
+    <div>
+      <label for="email" class={labelClass}>Email <span class="text-orange-600" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" required autocomplete="email" class={fieldClass} disabled={!isConfigured} />
+    </div>
+    <div>
+      <label for="phone" class={labelClass}>Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" class={fieldClass} disabled={!isConfigured} />
+    </div>
+  </div>
+
+  <div>
+    <label for="service" class={labelClass}>Service of interest</label>
+    <select id="service" name="service" class={fieldClass} disabled={!isConfigured}>
+      <option value="">Select a service (optional)</option>
+      {
+        servicePillars.map((pillar) => (
+          <optgroup label={pillar.title}>
+            {pillar.services.map((service) => (
+              <option value={service.title}>{service.title}</option>
+            ))}
+          </optgroup>
+        ))
+      }
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class={labelClass}>Message <span class="text-orange-600" aria-hidden="true">*</span></label>
+    <textarea id="message" name="message" rows="6" required class={fieldClass} disabled={!isConfigured}></textarea>
+  </div>
+
+  <!-- Honeypot: hidden from people, filled in by most bots. -->
+  <div class="hidden" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {
+    !isConfigured && (
+      <p class="rounded-md border-l-4 border-orange-500 bg-orange-100/60 px-4 py-3 text-sm text-navy-900" role="note">
+        Online enquiries are not available at the moment. Please check back shortly.
+      </p>
+    )
+  }
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-xs text-muted">
+      Fields marked <span class="text-orange-600" aria-hidden="true">*</span> are required. We use your details only to respond to your enquiry.
+    </p>
+    <button
+      type="submit"
+      class="btn btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+      disabled={!isConfigured}
+    >
+      Send Enquiry
+    </button>
+  </div>
+
+  <p class="min-h-6 text-sm font-medium text-navy-900" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  form?.addEventListener('submit', async (event) => {
+    const endpoint = form.dataset.endpoint;
+    // Without an endpoint the native form submission is blocked. Nothing is sent or pretended.
+    event.preventDefault();
+    if (!endpoint) return;
+
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!status || !submit) return;
+
+    if (!form.reportValidity()) return;
+
+    submit.disabled = true;
+    status.textContent = 'Sending your enquiry…';
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+      form.reset();
+      status.textContent = 'Thank you. Your enquiry has been sent and we will be in touch.';
+    } catch {
+      status.textContent =
+        'Sorry, your enquiry could not be sent. Please try again in a moment.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+</script>

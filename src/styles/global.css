@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/*
+ * Design tokens.
+ * Navy and orange are sampled from /public/images/nks-logo.png.
+ * Blue and light background follow the brand brief.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #081b4f;
+  --color-navy-900: #0c246c;
+  --color-navy-800: #0f3287;
+  --color-navy-700: #1a4399;
+
+  --color-blue-600: #1261c5;
+  --color-blue-500: #2b78d6;
+  --color-blue-300: #7fb0ec;
+  --color-blue-100: #dce8fa;
+  --color-blue-50: #eef4fd;
+
+  --color-orange-500: #ff8a00;
+  --color-orange-600: #e67a00;
+  --color-orange-100: #ffeed6;
+
+  --color-surface: #ffffff;
+  --color-canvas: #f4f7fc;
+  --color-ink: #1b2a44;
+  --color-muted: #55627a;
+  --color-line: #dfe6f1;
+
+  --container-page: 80rem;
+
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-navy-900 uppercase;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    @apply h-[3px] w-8 rounded-full bg-orange-500;
+  }
+
+  .heading-xl {
+    @apply text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1];
+  }
+
+  .heading-lg {
+    @apply text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl;
+  }
+
+  .heading-md {
+    @apply text-xl font-bold tracking-tight text-navy-900;
+  }
+
+  .lead {
+    @apply text-base leading-relaxed text-muted sm:text-lg;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-standard;
+  }
+
+  .btn:active {
+    @apply translate-y-px;
+  }
+
+  .btn-primary {
+    @apply bg-orange-500 text-navy-950 hover:bg-orange-600;
+  }
+
+  .btn-outline {
+    @apply border border-white/70 text-white hover:border-white hover:bg-white/10;
+  }
+
+  .btn-outline-navy {
+    @apply border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white;
+  }
+
+  .btn-navy {
+    @apply bg-navy-900 text-white hover:bg-navy-800;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+}

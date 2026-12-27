@@ -1,0 +1,35 @@
+---
+import Icon from '@/components/Icon.astro';
+import { approachSteps } from '@/data/approach';
+
+interface Props {
+  /** Shows the connecting arrows on desktop. */
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<ol class:list={['grid gap-4 md:grid-cols-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] lg:items-start lg:gap-x-2', className]}>
+  {
+    approachSteps.map((step, index) => (
+      <>
+        <li class="flex items-center gap-5 rounded-lg border border-line bg-surface p-5 lg:block lg:border-0 lg:bg-transparent lg:p-0 lg:text-center">
+          <div class="relative flex size-16 shrink-0 items-center justify-center rounded-full bg-navy-900 text-white lg:mx-auto lg:size-20">
+            <Icon name={step.icon} size={30} />
+          </div>
+          <div class="lg:mt-6">
+            <p class="text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">{step.step}</p>
+            <h3 class="mt-1 text-lg font-bold text-navy-900">{step.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">{step.description}</p>
+          </div>
+        </li>
+        {index < approachSteps.length - 1 && (
+          <li class="hidden items-center justify-center lg:flex" aria-hidden="true">
+            <Icon name="arrow-right" size={24} class="mt-7 text-blue-600" />
+          </li>
+        )}
+      </>
+    ))
+  }
+</ol>

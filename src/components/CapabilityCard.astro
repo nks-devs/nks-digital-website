@@ -1,0 +1,29 @@
+---
+import Icon from '@/components/Icon.astro';
+import type { IconName } from '@/types/content';
+
+interface Props {
+  title: string;
+  description: string;
+  icon: IconName;
+  href: string;
+}
+
+const { title, description, icon, href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-[border-color,box-shadow,transform] duration-300 ease-standard hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_12px_32px_-18px_rgba(12,36,108,0.35)] sm:p-7"
+>
+  <Icon name={icon} size={36} class="text-blue-600" />
+  <h3 class="mt-6 text-lg font-bold text-navy-900">{title}</h3>
+  <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+  <span
+    class="mt-6 inline-flex size-9 items-center justify-center self-end rounded-full border border-blue-100 text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white"
+    aria-hidden="true"
+  >
+    <Icon name="arrow-right" size={16} />
+  </span>
+  <span class="sr-only">Learn more about {title}</span>
+</a>

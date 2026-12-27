@@ -1,0 +1,110 @@
+---
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BrainCircuit,
+  Blocks,
+  Boxes,
+  Building,
+  ChartColumn,
+  Check,
+  ChevronDown,
+  ClipboardCheck,
+  Cloud,
+  CloudUpload,
+  Cog,
+  Compass,
+  Cpu,
+  Database,
+  Factory,
+  Globe,
+  GraduationCap,
+  Layers,
+  Lightbulb,
+  Mail,
+  MapPin,
+  Menu,
+  MessageSquare,
+  MonitorSmartphone,
+  Network,
+  Phone,
+  RefreshCw,
+  Rocket,
+  Search,
+  Send,
+  Server,
+  ShieldCheck,
+  ShoppingCart,
+  Sprout,
+  Store,
+  Target,
+  TrendingUp,
+  Users,
+  Waypoints,
+  Workflow,
+  X,
+  Code,
+} from '@lucide/astro';
+import type { IconName } from '@/types/content';
+
+type LucideIcon = typeof ArrowRight;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+// Lucide icons are used for interface icons only. Brand marks are not included in Lucide.
+const icons: Record<IconName, LucideIcon> = {
+  code: Code,
+  'brain-circuit': BrainCircuit,
+  network: Network,
+  cloud: Cloud,
+  compass: Compass,
+  'clipboard-check': ClipboardCheck,
+  blocks: Blocks,
+  layers: Layers,
+  'message-square': MessageSquare,
+  'monitor-smartphone': MonitorSmartphone,
+  workflow: Workflow,
+  database: Database,
+  'chart-column': ChartColumn,
+  'refresh-cw': RefreshCw,
+  server: Server,
+  search: Search,
+  lightbulb: Lightbulb,
+  rocket: Rocket,
+  'trending-up': TrendingUp,
+  'shopping-cart': ShoppingCart,
+  'graduation-cap': GraduationCap,
+  sprout: Sprout,
+  building: Building,
+  'arrow-right': ArrowRight,
+  check: Check,
+  'map-pin': MapPin,
+  mail: Mail,
+  phone: Phone,
+  'shield-check': ShieldCheck,
+  target: Target,
+  users: Users,
+  globe: Globe,
+  store: Store,
+  factory: Factory,
+  boxes: Boxes,
+  cpu: Cpu,
+  cog: Cog,
+  waypoints: Waypoints,
+  send: Send,
+  'cloud-upload': CloudUpload,
+  menu: Menu,
+  x: X,
+  'chevron-down': ChevronDown,
+  'arrow-up-right': ArrowUpRight,
+};
+
+const { name, size = 24, class: className } = Astro.props;
+const Icon = icons[name];
+---
+
+<Icon size={size} class={className} aria-hidden="true" />

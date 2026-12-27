@@ -1,0 +1,31 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-navy-900 text-white">
+  <!-- Subtle geometric accents: a blue band and an orange stroke, no gradients. -->
+  <div class="absolute inset-y-0 right-0 -z-10 hidden w-[48%] bg-navy-800 [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] lg:block" aria-hidden="true"></div>
+  <div class="absolute right-[6%] -bottom-6 -z-10 hidden h-44 w-24 origin-bottom-right rotate-[18deg] bg-orange-500 lg:block" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-page px-5 py-16 sm:py-20 lg:px-8 lg:py-24">
+    <div class="max-w-2xl">
+      {
+        eyebrow && (
+          <p class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-orange-500 uppercase">
+            <span class="h-[3px] w-8 rounded-full bg-orange-500" aria-hidden="true"></span>
+            {eyebrow}
+          </p>
+        )
+      }
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-blue-100 sm:text-lg">{description}</p>
+      <slot />
+    </div>
+  </div>
+</section>

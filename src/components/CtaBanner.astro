@@ -1,0 +1,31 @@
+---
+import Button from '@/components/Button.astro';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+}
+
+const { title, description, href } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-canvas">
+  <!-- Diagonal blue and orange geometry from the reference. Decorative only. -->
+  <div class="absolute inset-y-0 right-0 -z-10 w-[60%] [clip-path:polygon(30%_0,100%_0,100%_100%,0_100%)]" aria-hidden="true">
+    <div class="absolute inset-y-0 left-[12%] w-[34%] bg-blue-100 [clip-path:polygon(40%_0,100%_0,60%_100%,0_100%)]"></div>
+    <div class="absolute inset-y-0 left-[46%] w-[34%] bg-orange-500 [clip-path:polygon(40%_0,100%_0,60%_100%,0_100%)]"></div>
+  </div>
+
+  <div class="mx-auto flex max-w-page flex-col gap-8 px-5 py-14 sm:py-16 md:flex-row md:items-center md:justify-between lg:px-8">
+    <div class="max-w-xl">
+      <h2 class="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{title}</h2>
+      <p class="mt-3 text-base text-navy-800 sm:text-lg">{description}</p>
+    </div>
+    <Button href={href} variant="primary" class="shrink-0 px-7 py-3.5">
+      <slot />
+      <Icon name="arrow-right" size={16} />
+    </Button>
+  </div>
+</section>

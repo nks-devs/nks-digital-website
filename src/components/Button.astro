@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from '@/components/Icon.astro';
+import type { IconName } from '@/types/content';
+
+type Variant = 'primary' | 'outline' | 'outline-navy' | 'navy';
+
+interface Props extends HTMLAttributes<'a'> {
+  variant?: Variant;
+  icon?: IconName;
+  class?: string;
+}
+
+const { variant = 'primary', icon, class: className, ...rest } = Astro.props;
+
+const variantClass: Record<Variant, string> = {
+  primary: 'btn-primary',
+  outline: 'btn-outline',
+  'outline-navy': 'btn-outline-navy',
+  navy: 'btn-navy',
+};
+---
+
+<a class:list={['btn', variantClass[variant], className]} {...rest}>
+  <slot />
+  {icon && <Icon name={icon} size={16} class="transition-transform duration-200 group-hover:translate-x-0.5" />}
+</a>
