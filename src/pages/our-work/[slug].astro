@@ -50,20 +50,6 @@ const isDelivered = project.status === 'Delivered';
       <div>
         <h2 id="case-study-heading" class="sr-only">Project details</h2>
 
-        <!-- Stand-in for the project screenshot. Replace with an optimised image when supplied. -->
-        <div class="relative aspect-[16/9] overflow-hidden rounded-lg bg-navy-900">
-          {
-            project.image ? (
-              <img src={project.image} alt={project.imageAlt ?? ''} class="size-full object-cover" loading="lazy" decoding="async" />
-            ) : (
-              <div class="absolute inset-0 bg-[linear-gradient(135deg,#1a4399_0%,#0c246c_60%,#081b4f_100%)]">
-                <div class="absolute inset-x-[12%] top-[14%] bottom-[16%] rounded-md border border-white/20 bg-white/5"></div>
-                <div class="absolute bottom-[10%] left-[12%] right-[12%] h-[7%] rounded-sm bg-orange-500/80"></div>
-              </div>
-            )
-          }
-        </div>
-
         <div class="mt-10 space-y-5 text-base leading-relaxed text-muted">
           <h3 class="text-2xl font-bold text-navy-900">Overview</h3>
           <p>{project.summary}</p>

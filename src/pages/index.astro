@@ -88,7 +88,7 @@ const featuredProjects = projects.filter((project) => project.status === 'Delive
           </div>
         </div>
 
-        <div class="flex max-w-xl flex-col gap-4">
+        <div class="grid gap-4 sm:grid-cols-2">
           {industries.map((industry) => <IndustryCard industry={industry} compact />)}
         </div>
       </div>
@@ -122,6 +122,7 @@ const featuredProjects = projects.filter((project) => project.status === 'Delive
     title="Ready to move your business forward?"
     description="Let's explore how technology can help you achieve more."
     href="/contact"
+    variant="navy"
   >
     Start a Conversation
   </CtaBanner>

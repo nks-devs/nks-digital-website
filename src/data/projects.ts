@@ -8,6 +8,7 @@ export const projects: Project[] = [
     category: 'Website Development',
     status: 'Delivered',
     summary: 'Corporate website design and development for a Malaysian supermarket business.',
+    logo: '/images/desa-segar-logo.png',
     client: 'Malaysian supermarket business',
     scope: ['Corporate website design', 'Website development'],
   },

@@ -28,7 +28,7 @@ const serviceTitle = (slug: string) => allServices.find((service) => service.slu
       >
         <div class="mx-auto grid max-w-page gap-10 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16 lg:px-8">
           <div>
-            <span class="inline-flex size-14 items-center justify-center rounded-md bg-navy-900 text-orange-500">
+            <span class="inline-flex size-14 items-center justify-center rounded-md bg-navy-900 text-white">
               <Icon name={industry.icon} size={26} />
             </span>
             <h2 id={`${industry.slug}-heading`} class="mt-6 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
@@ -69,15 +69,15 @@ const serviceTitle = (slug: string) => allServices.find((service) => service.slu
               </ul>
             </div>
 
-            <div class="rounded-lg bg-navy-900 p-7 text-white">
+            <div class="rounded-lg bg-orange-500 p-7 text-navy">
               <h3 class="flex items-center gap-2.5 text-lg font-bold">
-                <Icon name="lightbulb" size={20} class="text-orange-500" />
+                <Icon name="lightbulb" size={20} class="text-navy-500" />
                 How we can help
               </h3>
               <ul class="mt-5 space-y-4">
                 {industry.howWeHelp.map((item) => (
-                  <li class="flex gap-3 text-sm leading-relaxed text-blue-50">
-                    <Icon name="check" size={16} class="mt-0.5 shrink-0 text-orange-500" />
+                  <li class="flex gap-3 text-sm leading-relaxed text-ink">
+                    <Icon name="check" size={16} class="mt-0.5 shrink-0 text-navy-500" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -93,6 +93,7 @@ const serviceTitle = (slug: string) => allServices.find((service) => service.slu
     title="Operating in one of these sectors?"
     description="Tell us about your operations and the challenges you are facing."
     href="/contact"
+    variant="navy"
   >
     Start a Conversation
   </CtaBanner>

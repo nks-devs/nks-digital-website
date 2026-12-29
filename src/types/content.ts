@@ -93,9 +93,8 @@ export interface Project {
   client: string;
   /** Scope of work delivered. */
   scope: string[];
-  /** Image path under /public. Omit to show the neutral placeholder. */
-  image?: string;
-  imageAlt?: string;
+  /** Logo path under /public, shown beside the project title. */
+  logo?: string;
 }
 
 export interface ApproachStep {
