@@ -1,8 +1,7 @@
 export const site = {
   name: 'NKS Digital',
   legalName: 'NKS Digital',
-  // Placeholder: confirm the production domain before launch. Drives canonical URLs and the sitemap.
-  url: 'https://www.nksdigital.com',
+  url: 'https://www.nks.com.my',
   tagline: 'Technology. Strategy. Possibility.',
   description:
     'NKS Digital is a technology consultancy and software engineering partner in Malaysia, helping organisations navigate technology, streamline operations and build digital solutions.',
@@ -14,8 +13,9 @@ export const site = {
   },
   // Contact details are intentionally empty until confirmed by the client.
   contact: {
-    email: undefined as string | undefined,
-    phone: undefined as string | undefined,
+    email: 'nksdigitaladmin@nks.com.my',
+    phone: '+60129292048',
+    address: 'NO 9A,| JALAN BK5A/2, BANDAR KINRARA,| 47180, PUCHONG, SELANGOR',
   },
   nav: [
     { label: 'Home', href: '/' },
